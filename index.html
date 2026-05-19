@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sorry... But Not Sorry 🍈💚</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg, #fff8ef, #eef9e8);
+  color: #333;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: 15px;
+}
+
+.hero .pink { color: #f06f8d; }
+.hero .green { color: #5a7f2f; }
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.poster-card,
+.carousel-section,
+.story-section,
+.final-card {
+  background: rgba(255,255,255,0.94);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  margin-bottom: 40px;
+}
+
+.poster-card img,
+.story-frame img,
+.slide img {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #f06f8d;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  min-width: 100%; 
+  position: relative;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.carousel-controls button,
+.reveal-btn {
+  border: none;
+  background: linear-gradient(135deg, #7cb342, #5d9f2f);
+  color: white;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(93,159,47,0.25);
+}
+
+.carousel-controls button:hover,
+.reveal-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Speech Bubble */
+.bubble {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: white;
+  padding: 14px 18px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  max-width: 280px;
+  line-height: 1.5;
+  animation: bubblePop 0.8s ease;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 30px;
+  border-width: 12px 12px 0;
+  border-style: solid;
+  border-color: white transparent transparent;
+}
+
+/* Story Strip */
+.story-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.story-frame {
+  position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.story-frame.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-frame .bubble {
+  top: 25px;
+  left: 25px;
+}
+
+/* Final Message */
+.final-card {
+  text-align: center;
+}
+
+.final-card p {
+  max-width: 760px;
+  margin: 0 auto 15px;
+  line-height: 1.9;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.final-message {
+  display: none;
+  margin-top: 20px;
+  background: #fff4f8;
+  border: 2px solid #ffd6e4;
+  border-radius: 24px;
+  padding: 24px;
+  font-size: 1.2rem;
+  line-height: 1.9;
+  animation: fadeIn 0.8s ease;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+  animation: floatUp linear forwards;
+}
+
+@keyframes bubblePop {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .bubble {
+    position: static;
+    margin-bottom: 15px;
+    max-width: 100%; 
+  }
+
+  .bubble::after { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <section class="hero">
+    <h1><span class="pink">Sorry...</span> <span class="green">But Not Sorry</span></h1>
+   
+  </section>
+
+  <section class="poster-card">
+    <h2 class="section-title">The Story Begins 📚</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+      <img src="frame_1_delivery.png" alt="The Delivery" />
+      <img src="frame_2_reaction.png" alt="The Reaction" />
+      <img src="frame_3_silent_treatment.png" alt="The Silent Treatment" />
+      <img src="frame_4_apology.png" alt="The Apology" />
+      <img src="frame_5_muskmelon.png" alt="But Not Sorry for Muskmelon" />
+    </div>
+  </section>
+
+ <section class="final-card">
+    <h2 class="section-title">SOooorrrrry</h2>
+    <p>Deeepsuu I know tujhe nahi pasand main jab tere liye cheezein bhejta hun, and I should listen ill keep it mind thodusa- thodusa.</p>
+    <p>I am sorry for not listening to you.</p>
+    <p>
+      Google did show ki cital ke jagah if you eat muskmelon to kam hota hai burning fir
+      my brain said
+      <strong>"Fruitttt" </strong>
+    </p>
+
+
+    <button class="reveal-btn" onclick="showFinal()">Open Final Verdict </button>
+
+    <div class="final-message" id="finalMessage">
+      I'm sorry for not listening to you beech beech mai. <br>
+      Please talk to me.😊
+    </div>
+  </section>
+
+  
+<script>
+const frames = [
+  {
+    file: 'frame_1_delivery.png',
+    text: 'Me, arriving proudly with the elite muskmelon. 🍈'
+  },
+  {
+    file: 'frame_2_reaction.png',
+    text: 'You: “I literally told you not to.” 😤'
+  },
+  {
+    file: 'frame_3_silent_treatment.png',
+    text: 'Then came the terrifying silence. 😶'
+  },
+  {
+    file: 'frame_4_apology.png',
+    text: 'Me: “I am really sorry.” 🥺'
+  },
+  {
+    file: 'frame_5_muskmelon.png',
+    text: 'Still not sorry about the muskmelon though. 😎🍈'
+  },
+  {
+    file: 'frame_6_truth.png',
+    text: 'Truth: I just love spoiling you. 💚'
+  },
+  {
+    file: 'frame_7_final_message.png',
+    text: 'Please eat it and talk to me again. 😊💕'
+  }
+];
+
+let currentSlide = 0;
+
+function buildCarousel() {
+  const slides = document.getElementById('slides');
+  frames.forEach(frame => {
+    const slide = document.createElement('div');
+    slide.className = 'slide';
+    slide.innerHTML = `
+      <div class="bubble">${frame.text}</div>
+      <img src="${frame.file}" alt="Comic frame">
+    `;
+    slides.appendChild(slide);
+  });
+}
+
+function updateCarousel() {
+  document.getElementById('slides').style.transform =
+    `translateX(-${currentSlide * 100}%)`;
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % frames.length;
+  updateCarousel();
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + frames.length) % frames.length;
+  updateCarousel();
+}
+
+function buildStoryStrip() {
+  const container = document.getElementById('storyStrip');
+
+  frames.forEach(frame => {
+    const section = document.createElement('div');
+    section.className = 'story-frame';
+    section.innerHTML = `
+      <div class="bubble">${frame.text}</div>
+      <img src="${frame.file}" alt="Story frame">
+    `;
+    container.appendChild(section);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.story-frame').forEach(frame => {
+    observer.observe(frame);
+  });
+}
+
+function showFinal() {
+  document.getElementById('finalMessage').style.display = 'block';
+}
+
+function createFloating() {
+  const el = document.createElement('div');
+  el.className = 'floating';
+  el.textContent = Math.random() > 0.5 ? '💚' : '🍈';
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (Math.random() * 18 + 18) + 'px';
+  el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}
+
+buildCarousel();
+updateCarousel();
+buildStoryStrip();
+setInterval(createFloating, 500);
+setInterval(nextSlide, 4000);
+</script>
+</body>
+</html>
